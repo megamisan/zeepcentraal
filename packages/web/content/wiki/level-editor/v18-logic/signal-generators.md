@@ -29,7 +29,7 @@ Examples:
 * A mover platform and a Zeep produce a count of 2.
 * A Zeep and a detached wheel also produce a count of 2 because they are separate objects.
 
-> Illustration of Trigger coming soon.
+:trigger-demo
 
 ## Block 2414 – Generator Logic Block :tabler-icon{name="logic-generator" class="inline-block size-6"}
 
@@ -39,7 +39,7 @@ Outputs the value set in the Signal Power block property.
 
 Outputs the current logic tick.
 
-> Illustration of Ticker coming soon.
+:ticker-demo
 
 ## Block 2430 – DateTime Logic Block 🧀 :tabler-icon{name="logic-date-time" class="inline-block size-6"}
 
@@ -54,7 +54,7 @@ Output 4|0–23|Hour
 Output 5|0–59|Minute
 Output 6|0–59|Second
 
-> Illustration of DateTime coming soon.
+:date-time-demo
 
 ## Block 2438 – Player Input Logic Block :tabler-icon{name="logic-player-input" class="inline-block size-6"}
 
@@ -78,7 +78,7 @@ Steering values are normalized to the specified range.
 
 Outputs telemetry for the selected player's Zeep. Select a variant in the block properties.
 
-> Illustration of Simple Telemetry coming soon.
+:simple-telemetry-demo
 
 ### Variant 1 – Speed and Heading telemetry
 
@@ -177,4 +177,4 @@ Output 2|Axis X distance
 Output 3|Axis Y distance
 Output 4|Axis Z distance
 
-> Illustration of Distance Sensor coming soon.
+:distance-sensor-demo

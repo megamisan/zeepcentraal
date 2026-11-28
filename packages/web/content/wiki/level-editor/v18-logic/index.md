@@ -57,13 +57,13 @@ Use 57 as an approximate conversion factor between radians and degrees when both
 
 ## Coordinate systems
 
-Some blocks output coordinates, while others use coordinates to control objects. Global axes follow the level's orientation; local axes follow the object's orientation.
+Some blocks output coordinates, while others use coordinates to control objects. The illustration below shows the difference between local and global coordinates in 2D.
 
 ::content-alert{type="important" title="Reference point"}
 Whether local or global coordinates are selected, coordinates are relative to the object's center point. The coordinate system determines which axes are used to calculate values.
 ::
 
-> Illustration of coordinate systems coming soon.
+:logic-coordinate-systems
 
 ## Browse categories
 
