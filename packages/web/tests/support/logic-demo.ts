@@ -4,7 +4,8 @@ import { expect, type Locator, type Page } from '@playwright/test'
 
 import { getBuildAssetsDir } from '../../config/buildAssets'
 
-type SingleDemo = 'ticker' | 'telemetry' | 'distance' | 'coordinates'
+type SingleDemo =
+	'ticker' | 'telemetry' | 'distance' | 'coordinates' | 'digitizer' | 'math' | 'math3'
 
 export async function openSingleDemo(page: Page, demo: SingleDemo): Promise<void> {
 	const entry = fileURLToPath(
@@ -51,6 +52,14 @@ export async function resizeLogicFrame(page: Page, width: number): Promise<void>
 		height: viewport.height,
 	})
 	await expect.poll(available).toBe(width)
+}
+
+export function fieldLabel(field: Locator): Locator {
+	return field.locator(':scope > :first-child')
+}
+
+export function fieldControl(field: Locator): Locator {
+	return field.locator(':scope > :last-child')
 }
 
 export async function expectVehicleKeyboardControls(

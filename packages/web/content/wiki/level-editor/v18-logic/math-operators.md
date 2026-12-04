@@ -17,7 +17,7 @@ Input 2|B|Right operand. A non-zero block property overrides the input signal.
 Input 3|-|Operator override when non-zero.
 Output 4|R|Operation result.
 
-If Input 3 contains an invalid value, the output is 0. The table lists the available operations.
+If Input 3 contains an invalid value, the output is 0. The table lists the available operations; an interactive demo follows.
 
 Index | Name | Equation | Semantics and limits
 --- | --- | --- | ---
@@ -51,7 +51,7 @@ Index | Name | Equation | Semantics and limits
 28 | Scaled division (`÷ ×10000`) | `10k × A ÷ B` | B = 0 gives 0.
 29 | Scaled logarithm (`Log'`) | `10k × log<B / 10k>(A / 10k)` | A ≤ 0 or B ≤ 0 gives 0; invalid or infinite results give 0; finite overflow is clamped.
 
-> Illustration of Math coming soon.
+:math-demo
 
 ## Block 2453 – Math Logic Block (3 Inputs) :tabler-icon{name="logic-math-3" class="inline-block size-6"}
 
@@ -65,7 +65,7 @@ Input 3|C|Third operand. A non-zero block property overrides the input signal.
 Input 4|-|Operator override when non-zero.
 Output 5|R|Operation result.
 
-If Input 4 contains an invalid value, the output is 0. The table lists the available operations.
+If Input 4 contains an invalid value, the output is 0. The table lists the available operations; an interactive demo follows.
 
 Index | Name | First | Second | Third | Equation
 --- | --- | --- | --- | --- | ---
@@ -78,4 +78,4 @@ Index | Name | First | Second | Third | Equation
 Smooth LERP reduces bounces when moving a platform under the Zeep in a direction other than the Zeep's forward direction.
 ::
 
-> Illustration of Math (3 Inputs) coming soon.
+:math3-demo

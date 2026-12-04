@@ -31,6 +31,23 @@ export type Graphic2DProps = {
 	vOffset?: number
 }
 
+export type GraphicDefinition = {
+	minX: number
+	maxX: number
+	minY: number
+	maxY: number
+	point: (x: number) => number
+}
+
+export type GraphicPointResult = { x: number; y: number; value: Vector2; center: Vector2 }
+
+export type Graphic = {
+	props: Graphic2DProps
+	paths: { d: string; class: string }[]
+	point: (x: number) => GraphicPointResult
+	pointSvg: (x: number) => GraphicPointResult
+}
+
 export type Graduation = {
 	path: string
 	position: number

@@ -20,3 +20,19 @@ test('wiki renders the coordinate systems illustration on the server', async ({ 
 		'aria-label="Interactive illustration of coordinate systems"',
 	)
 })
+
+test('wiki renders the digitizer demonstration on the server', async ({ request }) => {
+	const digitizer = await request.get('/wiki/level-editor/v18-logic/logic-operators')
+	expect(digitizer.ok()).toBe(true)
+	const digitizerHtml = await digitizer.text()
+	expect(digitizerHtml).toMatch(/<span[^>]*>Output<\/span>/)
+	expect(digitizerHtml).toMatch(/<span[^>]*>Invert<\/span>/)
+})
+
+test('wiki renders the math demonstrations on the server', async ({ request }) => {
+	const math = await request.get('/wiki/level-editor/v18-logic/math-operators')
+	expect(math.ok()).toBe(true)
+	expect(
+		(await math.text()).match(/This demo shows the result of each operation\./g),
+	).toHaveLength(2)
+})

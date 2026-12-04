@@ -6,6 +6,9 @@ const demos: Record<string, () => Promise<{ default: Component }>> = {
 	telemetry: () => import('../../app/components/content/Logic/SimpleTelemetryDemo.vue'),
 	distance: () => import('../../app/components/content/Logic/DistanceSensorDemo.vue'),
 	coordinates: () => import('../../app/components/content/Logic/LogicCoordinateSystems.vue'),
+	digitizer: () => import('../../app/components/content/Logic/DigitizerDemo.vue'),
+	math: () => import('../../app/components/content/Logic/MathDemo.vue'),
+	math3: () => import('../../app/components/content/Logic/Math3Demo.vue'),
 }
 
 const name = new URLSearchParams(location.search).get('demo')

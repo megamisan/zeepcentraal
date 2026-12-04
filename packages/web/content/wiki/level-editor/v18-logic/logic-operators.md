@@ -12,7 +12,7 @@ Converts the input signal to a Boolean value. Positive, non-zero values become 1
 
 Enable the Invert block property to invert the output signal.
 
-> Illustration of Digitizer coming soon.
+:digitizer-demo
 
 ## Block 2420 – Logic Logic Block :tabler-icon{name="logic-logic" class="inline-block size-6"}
 
