@@ -9,6 +9,10 @@ const demos: Record<string, () => Promise<{ default: Component }>> = {
 	digitizer: () => import('../../app/components/content/Logic/DigitizerDemo.vue'),
 	math: () => import('../../app/components/content/Logic/MathDemo.vue'),
 	math3: () => import('../../app/components/content/Logic/Math3Demo.vue'),
+	random: () => import('../../app/components/content/Logic/RandomDemo.vue'),
+	multiplexer: () => import('../../app/components/content/Logic/MultiplexerDemo.vue'),
+	demultiplexer: () => import('../../app/components/content/Logic/DemultiplexerDemo.vue'),
+	pulse: () => import('../../app/components/content/Logic/PulseDemo.vue'),
 }
 
 const name = new URLSearchParams(location.search).get('demo')
@@ -17,5 +21,11 @@ if (!load) throw new Error(`Unknown logic demo: ${name}`)
 
 const { default: Demo } = await load()
 createApp({
-	render: () => h('section', { 'data-testid': name }, [h(Demo)]),
+	render: () =>
+		name === 'pulse'
+			? h('div', [
+					h('div', { style: 'height: 150vh', 'aria-hidden': 'true' }),
+					h('section', { 'data-testid': name }, [h(Demo)]),
+				])
+			: h('section', { 'data-testid': name }, [h(Demo)]),
 }).mount('#fixture')

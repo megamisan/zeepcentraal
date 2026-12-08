@@ -5,7 +5,17 @@ import { expect, type Locator, type Page } from '@playwright/test'
 import { getBuildAssetsDir } from '../../config/buildAssets'
 
 type SingleDemo =
-	'ticker' | 'telemetry' | 'distance' | 'coordinates' | 'digitizer' | 'math' | 'math3'
+	| 'ticker'
+	| 'telemetry'
+	| 'distance'
+	| 'coordinates'
+	| 'digitizer'
+	| 'math'
+	| 'math3'
+	| 'random'
+	| 'multiplexer'
+	| 'demultiplexer'
+	| 'pulse'
 
 export async function openSingleDemo(page: Page, demo: SingleDemo): Promise<void> {
 	const entry = fileURLToPath(

@@ -20,6 +20,7 @@ const maskClasses = {
 
 type Options = {
 	breakpoint: keyof typeof maskClasses
+	message?: string
 }
 
 function renderAlert(slots: Slots, content: () => VNodeChild, tabindex: number | undefined) {
@@ -38,7 +39,7 @@ function renderAlert(slots: Slots, content: () => VNodeChild, tabindex: number |
 	)
 }
 
-function createLogicDemoFrame({ breakpoint }: Options) {
+function createLogicDemoFrame({ breakpoint, message }: Options) {
 	return defineComponent({
 		name: 'LogicDemoFrame',
 		props: {
@@ -127,7 +128,8 @@ function createLogicDemoFrame({ breakpoint }: Options) {
 								'p',
 								{ class: 'sticky top-[50vh] rounded-lg bg-black/80 px-3 py-2' },
 								[
-									'This screen is too small to interact with this demo. Use a wider window.',
+									message ??
+										'This screen is too small to interact with this demo. Use a wider window.',
 									h(
 										'span',
 										{ class: 'mt-2 hidden lg:block' },
@@ -153,3 +155,7 @@ export default defineComponent({
 	},
 })
 export const LogicDemoFrameXl = createLogicDemoFrame({ breakpoint: '@xl' })
+export const LogicDemoFrameSpace = createLogicDemoFrame({
+	breakpoint: '@xl',
+	message: 'This demo needs more space. Use a wider window.',
+})

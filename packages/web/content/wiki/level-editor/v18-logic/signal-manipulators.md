@@ -16,7 +16,7 @@ Input 1|Source|Signal to transmit.
 Input 2|Gate|Controls whether the source signal is transmitted.
 Output 3|Drain|Source signal when Gate is non-zero.
 
-> Illustration of Transistor coming soon.
+:transistor-demo
 
 ## Block 2425 – Random Logic Block 🎲 :tabler-icon{name="dice-6" class="inline-block size-6"}
 
@@ -32,7 +32,7 @@ Output 3|R|Generated value. Updates on each trigger.
 The output is random. Ensure the configured minimum is lower than the maximum, including when Input 2 overrides the maximum.
 ::
 
-> Illustration of Random coming soon.
+:random-demo
 
 ## Block 2428 – Delay Logic Block :tabler-icon{name="player-pause" class="inline-block size-6"}
 
@@ -43,7 +43,7 @@ Port|Name|Usage
 Input 1|I|Signal to delay.
 Output 2|O|The delayed signal.
 
-> Illustration of Delay coming soon.
+:delay-demo
 
 ## Block 2436 – Multiplexer Logic Block :tabler-icon{name="logic-multiplexer" class="inline-block size-6"}
 
@@ -58,7 +58,7 @@ Input 4|I4|Signal 4.
 Input 5|S|Selects input 1 to 4.
 Output 6|R|Signal from the selected input, or 0 if the selector is invalid.
 
-> Illustration of Multiplexer coming soon.
+:multiplexer-demo
 
 ### Examples
 
@@ -78,7 +78,7 @@ Output 4|O4|Input signal when selected.
 Input 5|S|Selects output 1 to 4.
 Input 6|I|Signal to route.
 
-> Illustration of Demultiplexer coming soon.
+:demultiplexer-demo
 
 ### Examples
 
@@ -97,4 +97,4 @@ Behaviors:
 * `increment`: When the value increases by 1.
 * `decrement`: When the value decreases by 1.
 
-> Illustration of Pulse Generator coming soon.
+:pulse-demo

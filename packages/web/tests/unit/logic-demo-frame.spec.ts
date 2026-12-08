@@ -3,7 +3,10 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 
-import LogicDemoFrame, { LogicDemoFrameXl } from '../../app/components/common/LogicDemoFrame'
+import LogicDemoFrame, {
+	LogicDemoFrameSpace,
+	LogicDemoFrameXl,
+} from '../../app/components/common/LogicDemoFrame'
 import { useCssBlocked } from '../../app/composables/useCssBlocked'
 
 const observers: FakeResizeObserver[] = []
@@ -81,10 +84,17 @@ describe('logic demo frame', () => {
 		expect(() => mount(LogicDemoFrameXl)).toThrow('LogicDemoFrame requires cssBlocked')
 	})
 
-	it('follows the xl mask visibility', async () => {
+	it.each([
+		[
+			'xl',
+			LogicDemoFrameXl,
+			'This screen is too small to interact with this demo. Use a wider window.',
+		],
+		['space', LogicDemoFrameSpace, 'This demo needs more space. Use a wider window.'],
+	])('follows the %s mask visibility', async (_, component, message) => {
 		for (const maskVisible of [true, false]) {
 			visible = maskVisible
-			const { frame, parent } = mountFrame(LogicDemoFrameXl)
+			const { frame, parent } = mountFrame(component)
 			await nextTick()
 
 			const content = frame.get('.logic-screen-frame > div')
@@ -92,9 +102,7 @@ describe('logic demo frame', () => {
 			expect(content.text()).toBe('Run')
 			const mask = frame.get('.logic-screen-mask')
 			expect(mask.classes()).toContain('@max-xl/logic:flex')
-			expect(mask.text()).toContain(
-				'This screen is too small to interact with this demo. Use a wider window.',
-			)
+			expect(mask.text()).toContain(message)
 			const hint = mask.get('p > span')
 			expect(hint.classes()).toEqual(expect.arrayContaining(['hidden', 'lg:block']))
 			expect(hint.text()).toBe(
