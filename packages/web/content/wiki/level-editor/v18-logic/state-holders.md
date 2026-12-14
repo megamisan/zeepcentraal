@@ -21,13 +21,13 @@ Output 3|Value|Stored value.
 The block stores the new value before outputting the current value. When Allow Write is 1, the output therefore matches the input.
 ::
 
-> Illustration of Simple Memory coming soon.
+:memory-demo
 
 ## Block 2432 – Cheese Memory Logic Block 🧀 :tabler-icon{name="memory45" class="inline-block size-6"}
 
 Stores values like the Simple Memory Logic Block, but retains them across resets. The value resets only when the round starts.
 
-> Illustration of Cheese Memory coming soon.
+:memory-demo{cheese=true}
 
 ## Block 2433 – Resettable Ticker Logic Block :tabler-icon{name="logic-reset-ticker" class="inline-block size-6"}
 
@@ -38,7 +38,7 @@ Port|Name|Usage
 Input 1|R|Resets the stored count to 0 on a rising edge.
 Output 2|T|Stored count.
 
-> Illustration of Resettable Ticker coming soon.
+:reset-ticker-demo
 
 ## Block 2434 – Counter Logic Block :tabler-icon{name="logic-counter" class="inline-block size-6"}
 
@@ -55,14 +55,14 @@ Input 2|Decrement|Decrements the stored value by 1 on a rising edge.
 Input 3|Reset|Resets the stored value to 0 on a rising edge.
 Output 4|Value|Stored value.
 
-> Illustration of Counter coming soon.
+:counter-demo
 
 ## Block 2435 – Toggle Latch Logic Block :tabler-icon{name="toggle-left" class="inline-block size-6"}
 
 Toggles an internal state between 0 (inactive) and 1 (active) on a rising edge.
 Set the initial state to active in the block properties.
 
-> Illustration of Toggle Latch coming soon.
+:latch-demo
 
 ## Block 2444 – Timer Logic Block :tabler-icon{name="logic-timer" class="inline-block size-6"}
 
@@ -82,4 +82,4 @@ The Start input is processed after the end pulse is generated.
 Negative initial values wrap around the integer range and prevent the timer from completing promptly. Use a positive initial value.
 ::
 
-> Illustration of Timer coming soon.
+:timer-demo

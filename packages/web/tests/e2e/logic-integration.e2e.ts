@@ -36,3 +36,29 @@ test('wiki renders the math demonstrations on the server', async ({ request }) =
 		(await math.text()).match(/This demo shows the result of each operation\./g),
 	).toHaveLength(2)
 })
+
+test('wiki renders and hydrates ticker and timer fields', async ({ page, request }) => {
+	const url = '/wiki/level-editor/v18-logic/state-holders'
+	const response = await request.get(url)
+	expect(response.ok()).toBe(true)
+	const html = await response.text()
+	expect(html).toMatch(/<label[^>]*>Reset<\/label>/)
+	expect(html).toMatch(/<span[^>]*>Current tick<\/span>/)
+	await page.goto(url)
+	await waitForNuxtHydration(page)
+	const ticker = page
+		.getByText('In this demo, each tick lasts 0.5 seconds. The input is read on each tick.', {
+			exact: true,
+		})
+		.locator('xpath=../../..')
+	const timer = page
+		.getByText(
+			'In this demo, each tick lasts 0.5 seconds. The Start input is read on each tick.',
+			{ exact: true },
+		)
+		.locator('xpath=../../..')
+	await ticker.getByLabel('Reset').fill('1')
+	await timer.getByLabel('Initial').fill('4')
+	await expect(ticker.getByLabel('Reset')).toHaveValue('1')
+	await expect(timer.getByLabel('Initial')).toHaveValue('4')
+})

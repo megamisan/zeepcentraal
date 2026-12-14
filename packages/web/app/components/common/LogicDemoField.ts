@@ -155,6 +155,8 @@ export default defineComponent({
 		breakpoint: { type: String as PropType<Breakpoint>, default: '@sm' as Breakpoint },
 	},
 	render() {
+		// An ellipsis needs a box of its own: it does not apply to the text of a flex container.
+		const truncation = this.labelClass.match(/(?<!\S)(?:\S+:)?truncate(?!\S)/g)
 		return h(
 			'div',
 			{
@@ -173,7 +175,9 @@ export default defineComponent({
 							this.labelClass,
 						],
 					},
-					this.label,
+					truncation
+						? h('span', { class: ['min-w-0', ...truncation] }, this.label)
+						: this.label,
 				),
 				this.$slots.default?.({
 					controlClass: [

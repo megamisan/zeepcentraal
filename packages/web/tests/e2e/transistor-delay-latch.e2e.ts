@@ -7,7 +7,7 @@ import { test } from '../support/browser'
 import { fieldControl, fieldLabel } from '../support/logic-demo'
 
 async function openDemos(page: Page) {
-	const entry = fileURLToPath(new URL('../fixtures/transistor-delay.ts', import.meta.url))
+	const entry = fileURLToPath(new URL('../fixtures/transistor-delay-latch.ts', import.meta.url))
 	const alert = fileURLToPath(new URL('../fixtures/logic-alert.ts', import.meta.url))
 	const assets = getBuildAssetsDir(process.env.NUXT_BUILD_REVISION)
 	await page.route('**/@nuxt/ui/**/runtime/components/Alert.vue*', (route) =>
@@ -16,13 +16,13 @@ async function openDemos(page: Page) {
 			body: `export { default } from "${assets}@fs/${alert.replace(/^\/+/, '')}"`,
 		}),
 	)
-	await page.route('**/__transistor-delay', (route) =>
+	await page.route('**/__transistor-delay-latch', (route) =>
 		route.fulfill({
 			contentType: 'text/html',
 			body: `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main id="fixture"></main><script type="module" src="${assets}@fs/${entry.replace(/^\/+/, '')}"></script></body></html>`,
 		}),
 	)
-	await page.goto('/__transistor-delay')
+	await page.goto('/__transistor-delay-latch')
 	await expect(page.locator('#fixture')).toHaveAttribute('data-v-app', '')
 }
 
@@ -91,10 +91,12 @@ test('desktop ports retain contiguous borders and corner shapes', async ({ page 
 			return range.getBoundingClientRect().right <= element.getBoundingClientRect().right
 		}),
 	).toBe(true)
-	const delay = page.getByTestId('delay')
-	await expectSeam(field(delay, 'Input'), field(delay, 'Output'), 'horizontal')
-	await expectRadius(field(delay, 'Input'), 'top-left', '8px')
-	await expectRadius(field(delay, 'Output'), 'top-right', '8px')
+	for (const name of ['delay', 'latch']) {
+		const demo = page.getByTestId(name)
+		await expectSeam(field(demo, 'Input'), field(demo, 'Output'), 'horizontal')
+		await expectRadius(field(demo, 'Input'), 'top-left', '8px')
+		await expectRadius(field(demo, 'Output'), 'top-right', '8px')
+	}
 	await page.setViewportSize({ width: 360, height: 900 })
 	await expect(fieldLabel(drain)).toHaveCSS('border-left-width', '0px')
 	await expectRadius(drain, 'top-left', '0px')
@@ -112,6 +114,7 @@ test('narrow ports stay joined and retain behavior', async ({ page }) => {
 	for (const [demo, left, right] of [
 		[transistor, 'Source', 'Drain'],
 		[page.getByTestId('delay'), 'Input', 'Output'],
+		[page.getByTestId('latch'), 'Input', 'Output'],
 	] as const) {
 		const first = field(demo, left)
 		const second = field(demo, right)
@@ -127,6 +130,9 @@ test('narrow ports stay joined and retain behavior', async ({ page }) => {
 	await transistor.getByLabel('Source').fill('-42')
 	await transistor.getByLabel('Gate').fill('1')
 	await expect(drain.locator('span').last()).toHaveText('-42')
+	const latch = page.getByTestId('latch')
+	await latch.getByLabel('Input').fill('1')
+	await expect(field(latch, 'Output').locator('span').last()).toHaveText('1')
 	const delay = page.getByTestId('delay')
 	await delay.getByLabel('Input').fill('17')
 	await page.clock.runFor(5500)
