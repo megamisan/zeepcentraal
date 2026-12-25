@@ -68,7 +68,7 @@ World rotation | Angular | Uses the level's axes. The result depends on the Zeep
 
 See also [Coordinate systems](/wiki/level-editor/v18-logic#coordinate-systems).
 
-> Illustration of Force Giver coming soon.
+:force-giver-demo
 
 ### Force Type – for linear velocity
 
@@ -119,7 +119,7 @@ Input 6|A|100–17900|Spotlight cone angle. The signal is divided by 100 to obta
 
 The cone angle value is clamped to the allowed range. A non-positive intensity disables the light.
 
-> Illustration of Dynamic Light coming soon.
+:dynamic-light-demo
 
 ## Block 2449 – Property Multiplier Logic Block (Advanced) :tabler-icon{name="tool" class="inline-block size-6"}
 
@@ -279,7 +279,7 @@ Only one GUI Writer block should write to a given line at a time. Two blocks can
 
 When `C` clears the display, an active writer immediately writes its line again.
 
-> Illustration of GUI Writer inputs coming soon.
+:gui-writer-input-demo
 
 ### Value placeholders
 
@@ -307,4 +307,4 @@ The time format currently has an issue: its value is off by 1/9000 second per ti
 
 Placeholder values can also be used for text formatting, such as changing the color or size. See [Sign Text](/wiki/level-editor/sign-text) for more information about formatting.
 
-> Illustration of GUI Writer formatting coming soon.
+:gui-writer-format-demo

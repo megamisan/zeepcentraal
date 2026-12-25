@@ -9,6 +9,12 @@ type SingleDemo =
 	| 'telemetry'
 	| 'distance'
 	| 'coordinates'
+	| 'mover'
+	| 'rotator'
+	| 'force'
+	| 'light'
+	| 'gui-input'
+	| 'gui-format'
 	| 'digitizer'
 	| 'math'
 	| 'math3'
@@ -43,6 +49,11 @@ export async function openSingleDemo(page: Page, demo: SingleDemo): Promise<void
 	await expect(page.locator('#fixture')).toHaveAttribute('data-v-app', '')
 }
 
+export async function openIsolatedLogicDemo(page: Page, demo: SingleDemo): Promise<void> {
+	await page.clock.install()
+	await openSingleDemo(page, demo)
+}
+
 // Resizes the viewport until the demo frame offers `width` to its container queries.
 export async function resizeLogicFrame(page: Page, width: number): Promise<void> {
 	const frame = page.locator('[data-logic-frame]').first()
@@ -72,6 +83,42 @@ export function fieldControl(field: Locator): Locator {
 	return field.locator(':scope > :last-child')
 }
 
+export async function expectJoinedPortFields(ports: Locator): Promise<void> {
+	const { seams, corners } = await ports.evaluate((row) => {
+		const parts = Array.from(row.querySelectorAll('[data-logic-demo-field]')).flatMap((field) =>
+			Array.from(field.children),
+		)
+		const first = parts[0]
+		const last = parts.at(-1)
+		if (!first || !last) throw new Error('Missing port fields')
+		const px = (value: string) => Number.parseFloat(value)
+		const left = getComputedStyle(first)
+		const right = getComputedStyle(last)
+		return {
+			seams: parts.slice(1).map((part, index) => {
+				const previous = parts[index] as Element
+				return {
+					gap: part.getBoundingClientRect().left - previous.getBoundingClientRect().right,
+					width:
+						px(getComputedStyle(previous).borderRightWidth) +
+						px(getComputedStyle(part).borderLeftWidth),
+				}
+			}),
+			// A port row is rounded on its top or bottom edge, depending on its place in the block.
+			corners: [
+				Math.max(px(left.borderTopLeftRadius), px(left.borderBottomLeftRadius)),
+				Math.max(px(right.borderTopRightRadius), px(right.borderBottomRightRadius)),
+			],
+		}
+	})
+	expect(seams.length).toBeGreaterThan(0)
+	for (const seam of seams) {
+		expect(seam.gap).toBeCloseTo(0, 0)
+		expect(seam.width).toBeCloseTo(1, 0)
+	}
+	for (const radius of corners) expect(radius).toBeGreaterThan(0)
+}
+
 export async function expectVehicleKeyboardControls(
 	page: Page,
 	demo: 'telemetry' | 'distance' | 'coordinates',
@@ -96,7 +143,7 @@ export async function expectVehicleKeyboardControls(
 
 export async function expectVehicleRotationViews(
 	scope: Page | Locator,
-	demo: 'Simple Telemetry',
+	demo: 'Force Giver' | 'Simple Telemetry',
 ): Promise<void> {
 	const pitch = scope.getByRole('group', { name: `${demo}: X rotation view` })
 	const roll = scope.getByRole('group', { name: `${demo}: Z rotation view` })

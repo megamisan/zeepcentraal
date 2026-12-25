@@ -2,26 +2,36 @@ import { defineComponent, h, type PropType } from 'vue'
 
 type Corner = `${'min:' | 'max:' | ''}${'bottom' | 'top'}-${'left' | 'right'}`
 type Join = `${'min:' | 'max:' | ''}${'left' | 'top'}`
-type Breakpoint = '@sm' | '@lg'
+type Breakpoint = '@sm' | '@md' | '@lg' | '@xl'
 
 const bpMap: { min: Record<Breakpoint, string>; max: Record<Breakpoint, string> } = {
-	min: { '@sm': '@sm/logic', '@lg': '@lg/logic' },
+	min: { '@sm': '@sm/logic', '@md': '@md/logic', '@lg': '@lg/logic', '@xl': '@xl/logic' },
 	max: {
 		'@sm': '@max-sm/logic',
+		'@md': '@max-md/logic',
 		'@lg': '@max-lg/logic',
+		'@xl': '@max-xl/logic',
 	},
 }
 const _allClasses = [
 	'rounded-tl-lg rounded-bl-lg rounded-tr-lg rounded-br-lg rounded-l-lg rounded-r-lg',
 	'@sm/logic:rounded-tl-lg @sm/logic:rounded-bl-lg @sm/logic:rounded-tr-lg @sm/logic:rounded-br-lg @sm/logic:rounded-l-lg @sm/logic:rounded-r-lg',
+	'@md/logic:rounded-tl-lg @md/logic:rounded-bl-lg @md/logic:rounded-tr-lg @md/logic:rounded-br-lg @md/logic:rounded-l-lg @md/logic:rounded-r-lg',
 	'@lg/logic:rounded-tl-lg @lg/logic:rounded-bl-lg @lg/logic:rounded-tr-lg @lg/logic:rounded-br-lg @lg/logic:rounded-l-lg @lg/logic:rounded-r-lg',
+	'@xl/logic:rounded-tl-lg @xl/logic:rounded-bl-lg @xl/logic:rounded-tr-lg @xl/logic:rounded-br-lg @xl/logic:rounded-l-lg @xl/logic:rounded-r-lg',
 	'@max-sm/logic:rounded-tl-lg @max-sm/logic:rounded-bl-lg @max-sm/logic:rounded-tr-lg @max-sm/logic:rounded-br-lg @max-sm/logic:rounded-l-lg @max-sm/logic:rounded-r-lg',
+	'@max-md/logic:rounded-tl-lg @max-md/logic:rounded-bl-lg @max-md/logic:rounded-tr-lg @max-md/logic:rounded-br-lg @max-md/logic:rounded-l-lg @max-md/logic:rounded-r-lg',
 	'@max-lg/logic:rounded-tl-lg @max-lg/logic:rounded-bl-lg @max-lg/logic:rounded-tr-lg @max-lg/logic:rounded-br-lg @max-lg/logic:rounded-l-lg @max-lg/logic:rounded-r-lg',
+	'@max-xl/logic:rounded-tl-lg @max-xl/logic:rounded-bl-lg @max-xl/logic:rounded-tr-lg @max-xl/logic:rounded-br-lg @max-xl/logic:rounded-l-lg @max-xl/logic:rounded-r-lg',
 	'border border-s border-x border-b border-t border-y',
 	'@sm/logic:border @sm/logic:border-s @sm/logic:border-x @sm/logic:border-b @sm/logic:border-t @sm/logic:border-y',
+	'@md/logic:border @md/logic:border-s @md/logic:border-x @md/logic:border-b @md/logic:border-t @md/logic:border-y',
 	'@lg/logic:border @lg/logic:border-s @lg/logic:border-x @lg/logic:border-b @lg/logic:border-t @lg/logic:border-y',
+	'@xl/logic:border @xl/logic:border-s @xl/logic:border-x @xl/logic:border-b @xl/logic:border-t @xl/logic:border-y',
 	'@max-sm/logic:border @max-sm/logic:border-s @max-sm/logic:border-x @max-sm/logic:border-b @max-sm/logic:border-t @max-sm/logic:border-y',
+	'@max-md/logic:border @max-md/logic:border-s @max-md/logic:border-x @max-md/logic:border-b @max-md/logic:border-t @max-md/logic:border-y',
 	'@max-lg/logic:border @max-lg/logic:border-s @max-lg/logic:border-x @max-lg/logic:border-b @max-lg/logic:border-t @max-lg/logic:border-y',
+	'@max-xl/logic:border @max-xl/logic:border-s @max-xl/logic:border-x @max-xl/logic:border-b @max-xl/logic:border-t @max-xl/logic:border-y',
 ]
 
 const replaceClasses = (classes: string[], breakpoint: Breakpoint) => {

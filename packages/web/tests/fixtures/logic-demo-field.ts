@@ -33,6 +33,32 @@ function row(...fields: ReturnType<typeof field>[]) {
 	return h('div', { class: 'flex' }, fields)
 }
 
+function responsive(name: string, breakpoint: '@md' | '@lg' | '@xl') {
+	const widths = {
+		'@md': '@md/logic:flex-row',
+		'@lg': '@lg/logic:flex-row',
+		'@xl': '@xl/logic:flex-row',
+	}
+	return h(
+		'section',
+		{ 'data-testid': name, class: `flex flex-col ${widths[breakpoint]} items-start` },
+		[
+			row(
+				field(`${name}-a`, ['top-left', 'min:bottom-left'], [], breakpoint),
+				field(`${name}-b`, ['max:top-right', 'max:bottom-right'], ['left'], breakpoint),
+			),
+			row(
+				field(
+					`${name}-c`,
+					['max:bottom-left', 'min:top-right', 'bottom-right'],
+					['max:top', 'min:left'],
+					breakpoint,
+				),
+			),
+		],
+	)
+}
+
 createApp({
 	setup() {
 		const changed = ref(false)
@@ -64,32 +90,9 @@ createApp({
 					),
 					row(field('three-c', ['bottom-left', 'bottom-right'], ['top'])),
 				]),
-				h(
-					'section',
-					{
-						'data-testid': 'responsive',
-						class: 'flex flex-col @lg/logic:flex-row items-start',
-					},
-					[
-						row(
-							field('responsive-a', ['top-left', 'min:bottom-left'], [], '@lg'),
-							field(
-								'responsive-b',
-								['max:top-right', 'max:bottom-right'],
-								['left'],
-								'@lg',
-							),
-						),
-						row(
-							field(
-								'responsive-c',
-								['max:bottom-left', 'min:top-right', 'bottom-right'],
-								['max:top', 'min:left'],
-								'@lg',
-							),
-						),
-					],
-				),
+				responsive('responsive', '@lg'),
+				responsive('responsive-md', '@md'),
+				responsive('responsive-xl', '@xl'),
 				h(
 					'button',
 					{

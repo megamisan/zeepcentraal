@@ -94,6 +94,30 @@ test('responsive fields switch joins and corners at the container breakpoint', a
 	}
 })
 
+for (const [breakpoint, threshold] of [
+	['md', 448],
+	['xl', 576],
+] as const) {
+	test(`responsive fields switch joins and corners at @${breakpoint}`, async ({ page }) => {
+		await openFields(page)
+		const a = page.getByTestId(`responsive-${breakpoint}-a`)
+		const b = page.getByTestId(`responsive-${breakpoint}-b`)
+		const c = page.getByTestId(`responsive-${breakpoint}-c`)
+		for (const width of [threshold - 1, threshold, threshold - 1]) {
+			await page.setViewportSize({ width, height: 900 })
+			const narrow = width < threshold
+			await seam(a, b, 'horizontal')
+			await seam(narrow ? a : b, c, narrow ? 'vertical' : 'horizontal')
+			await corners(a, narrow ? ['top-left'] : ['top-left', 'bottom-left'])
+			await corners(b, narrow ? ['top-right', 'bottom-right'] : [])
+			await corners(
+				c,
+				narrow ? ['bottom-left', 'bottom-right'] : ['top-right', 'bottom-right'],
+			)
+		}
+	})
+}
+
 test('field corners and joins react to prop changes', async ({ page }) => {
 	await openFields(page)
 	const field = page.getByTestId('reactive')

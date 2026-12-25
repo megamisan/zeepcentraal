@@ -27,7 +27,7 @@ Input 6|I|Changes direction on a rising edge while the object is moving.
 
 In split-screen, Output 5 can emit another pulse only after all Zeeps have detached from the object.
 
-> Illustration of Dynamic Mover coming soon.
+:dynamic-mover-demo
 
 #### Available moving objects
 
@@ -87,7 +87,7 @@ Set the speed to 0 to keep the rotator still at the start. Set the speed when ro
 To stop at an angle, set Input 2 to 1 and provide the target angle. The speed does not need to be reset to 0 after the rotator reaches the target. Set Input 2 to 0 to resume continuous rotation; set it to 1 again to stop at a later target.
 ::
 
-> Illustration of Dynamic Rotator coming soon.
+:dynamic-rotator-demo
 
 #### Available rotating objects
 
