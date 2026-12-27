@@ -2,6 +2,10 @@
 title: Utilities
 description: Blocks that assist with signal display and connections.
 editPath: wiki/level-editor/v18-logic/utilities.md
+navLabel: Utilities
+navTagline: Keep your circuits tidy and readable.
+navIcon: hammer
+navOrder: 2
 ---
 
 Utility blocks display signals or help organize connections. They do not modify signal values.

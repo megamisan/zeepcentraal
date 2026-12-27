@@ -2,6 +2,10 @@
 title: Signal generators
 description: Blocks that provide signals, including time and trigger-based outputs.
 editPath: wiki/level-editor/v18-logic/signal-generators.md
+navLabel: Signal generators
+navTagline: Give your circuits something to work with.
+navIcon: wifi
+navOrder: 1
 ---
 
 Signal generators provide data to other logic blocks. They can output a single value or a set of related values.

@@ -180,6 +180,35 @@ describe('Wiki documentation', () => {
 			expect(source).not.toMatch(/useFetch|\$fetch|useQuery/)
 	})
 
+	test('shares ordered V18 logic category metadata between index cards and page navigation', () => {
+		const index = readWiki('level-editor/v18-logic/index.md')
+		const categorySources = [
+			['signal-generators', '1', 'wifi', 'Give your circuits something to work with.'],
+			['utilities', '2', 'hammer', 'Keep your circuits tidy and readable.'],
+			['math-operators', '3', 'math-symbols', 'Make numbers do the heavy lifting.'],
+			['logic-operators', '4', 'logic-and', 'Make decisions one signal at a time.'],
+			[
+				'signal-manipulators',
+				'5',
+				'signal-manipulator',
+				'Send signals where and when you need them.',
+			],
+			['state-holders', '6', 'memory', 'Give your circuits a memory.'],
+			['actions', '7', 'settings', 'Let your logic affect the level and the ride.'],
+			['objects', '8', 'cube', 'Bring platforms and other objects to life.'],
+		]
+
+		expect(index).toContain(':content-wiki-ordered-grid')
+		expect(index).not.toContain('title="Signal generators"')
+
+		for (const [slug, order, icon, tagline] of categorySources) {
+			const source = readWiki(`level-editor/v18-logic/${slug}.md`)
+			expect(source).toContain(`navIcon: ${icon}`)
+			expect(source).toContain(`navOrder: ${order}`)
+			expect(source).toContain(`navTagline: ${tagline}`)
+		}
+	})
+
 	test('shares request-free content shell across developer and wiki pages', () => {
 		const contentPage = readFileSync(
 			join(webRoot, 'app/components/content/ContentPage.vue'),

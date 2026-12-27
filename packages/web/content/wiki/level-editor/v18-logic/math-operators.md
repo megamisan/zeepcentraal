@@ -2,6 +2,10 @@
 title: Math operators
 description: Blocks that apply mathematical operations to signals.
 editPath: wiki/level-editor/v18-logic/math-operators.md
+navLabel: Math operators
+navTagline: Make numbers do the heavy lifting.
+navIcon: math-symbols
+navOrder: 3
 ---
 
 Math operators perform arithmetic, comparisons, and other calculations on signals.

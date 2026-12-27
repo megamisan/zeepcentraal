@@ -2,6 +2,10 @@
 title: State holders
 description: Blocks that store or track state between ticks.
 editPath: wiki/level-editor/v18-logic/state-holders.md
+navLabel: State holders
+navTagline: Give your circuits a memory.
+navIcon: memory
+navOrder: 6
 ---
 
 State holders store values or track state between ticks.

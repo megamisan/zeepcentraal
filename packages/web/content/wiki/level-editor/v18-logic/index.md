@@ -67,24 +67,7 @@ Whether local or global coordinates are selected, coordinates are relative to th
 
 ## Browse categories
 
-::content-resource-grid
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/signal-generators" icon="wifi" title="Signal generators" description="Give your circuits something to work with."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/utilities" icon="hammer" title="Utilities" description="Keep your circuits tidy and readable."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/math-operators" icon="math-symbols" title="Math operators" description="Make numbers do the heavy lifting."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/logic-operators" icon="logic-and" title="Logic operators" description="Make decisions one signal at a time."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/signal-manipulators" icon="signal-manipulator" title="Signal manipulators" description="Send signals where and when you need them."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/state-holders" icon="memory" title="State holders" description="Give your circuits a memory."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/actions" icon="settings" title="Actions" description="Let your logic affect the level and the ride."}
-  ::
-  ::content-resource-card{to="/wiki/level-editor/v18-logic/objects" icon="cube" title="Objects" description="Bring platforms and other objects to life."}
-  ::
-::
+:content-wiki-ordered-grid
 
 ## All blocks
 

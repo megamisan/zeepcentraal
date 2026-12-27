@@ -2,6 +2,10 @@
 title: Logic operators
 description: Blocks that apply logical operations to signals.
 editPath: wiki/level-editor/v18-logic/logic-operators.md
+navLabel: Logic operators
+navTagline: Make decisions one signal at a time.
+navIcon: logic-and
+navOrder: 4
 ---
 
 Logic operators convert signals to Boolean values and apply logical operations.

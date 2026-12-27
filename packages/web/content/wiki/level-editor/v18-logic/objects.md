@@ -2,6 +2,10 @@
 title: Objects
 description: Blocks that control attached objects.
 editPath: wiki/level-editor/v18-logic/objects.md
+navLabel: Objects
+navTagline: Bring platforms and other objects to life.
+navIcon: cube
+navOrder: 8
 ---
 
 Object blocks control the movement or rotation of an attached object.

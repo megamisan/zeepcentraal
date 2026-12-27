@@ -2,6 +2,10 @@
 title: Actions
 description: Blocks that act on players or spawn objects.
 editPath: wiki/level-editor/v18-logic/actions.md
+navLabel: Actions
+navTagline: Let your logic affect the level and the ride.
+navIcon: settings
+navOrder: 7
 ---
 
 Action blocks affect players, level objects, or the display.

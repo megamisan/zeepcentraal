@@ -2,6 +2,10 @@
 title: Signal manipulators
 description: Blocks that transform, delay, or route signals.
 editPath: wiki/level-editor/v18-logic/signal-manipulators.md
+navLabel: Signal manipulators
+navTagline: Send signals where and when you need them.
+navIcon: signal-manipulator
+navOrder: 5
 ---
 
 Signal manipulators route, delay, or transform signals.
