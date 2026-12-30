@@ -26,10 +26,12 @@ const productionGraphqlHttpUrl = 'https://graphql.zeepki.st'
 const productionGraphqlWsUrl = 'wss://graphql.zeepki.st'
 const siteUrl = 'https://zeepki.st'
 const prerenderSitemap =
-	process.env.NUXT_PRERENDER_SITEMAP === 'true' || process.env.NUXT_PRERENDER_FIXTURES === 'true'
+	process.env.NUXT_WIKI_PREVIEW !== 'true' &&
+	(process.env.NUXT_PRERENDER_SITEMAP === 'true' ||
+		process.env.NUXT_PRERENDER_FIXTURES === 'true')
 const productionBackendUrl = 'https://backend.zeepki.st'
 
-export default defineNuxtConfig({
+const config = defineNuxtConfig({
 	alias: {
 		'#records-og-image-url-builder': ogImageUrlBuilderPath,
 		// Bun's isolated peer variants must share Pinia's injection symbol and active store.
@@ -403,3 +405,7 @@ export default defineNuxtConfig({
 		},
 	},
 })
+
+export default process.env.NUXT_WIKI_PREVIEW === 'true'
+	? (await import('./nuxt.wiki.config')).wikiConfig(config)
+	: config

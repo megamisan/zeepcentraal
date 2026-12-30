@@ -15,7 +15,9 @@ test-results/
 packages/graphql/schema.local.graphql
 packages/web/.data/
 packages/web/.nuxt/
+packages/web/.nuxt-wiki/
 packages/web/.output/
+packages/web/.output-wiki/
 packages/web/test-results/
 packages/web/.data/block-meshes/
 zeepcentraal-web/

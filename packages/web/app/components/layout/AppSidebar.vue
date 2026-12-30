@@ -12,7 +12,7 @@
 		}"
 	>
 		<template #header="{ state }">
-			<AppLogo v-if="state === 'expanded'" />
+			<AppLogo v-if="state === 'expanded'" :to="homeTo" />
 			<UTooltip
 				:text="t(open ? 'actions.sidebarCollapse' : 'actions.sidebarExpand')"
 				:content="{ side: 'right' }"
@@ -33,7 +33,7 @@
 
 		<template #default="{ state }">
 			<UTooltip
-				v-for="item in mainNav"
+				v-for="item in items"
 				:key="item.to"
 				:text="t(item.labelKey)"
 				:disabled="state === 'expanded'"
@@ -62,8 +62,17 @@
 </template>
 
 <script setup lang="ts">
+import type { NavItem } from '~/types/app'
 import { isNavigationTargetActive, mainNav } from '~/utils/navigation'
 import { parseSidebarOpenPreference } from '~/utils/sidebarPreference'
+
+withDefaults(
+	defineProps<{
+		items?: NavItem[]
+		homeTo?: string
+	}>(),
+	{ items: () => mainNav, homeTo: '/' },
+)
 
 const { t } = useAppI18n()
 

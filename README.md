@@ -93,6 +93,25 @@ The public service is operated at **[zeepki.st](https://zeepki.st)**; this repos
 
 ## Development
 
+### Standalone wiki preview
+
+Build and run the wiki-only image from the repository root:
+
+```bash
+docker build -f docker/Dockerfile.wiki -t zeepcentraal-wiki .
+docker run --rm -p 4000:4000 zeepcentraal-wiki
+```
+
+Open <http://localhost:4000/>. The image includes the built Nuxt server, wiki content,
+interactive demonstrations and static assets; it does not require the ZeepCentraal
+backend or PostgreSQL. Other application pages are not included. Links in wiki articles
+to those pages will not work in this preview. Responses carry a `noindex, nofollow`
+header.
+
+Modkist download buttons fall back to the public releases page. To show current release
+details, pass a GitHub token with `-e NUXT_GITHUB_TOKEN=...`; this requires outbound
+access to GitHub. Embedded videos and external links also require network access.
+
 ### Prerequisites
 
 - **Bun:** use the version specified in [`package.json`](package.json).

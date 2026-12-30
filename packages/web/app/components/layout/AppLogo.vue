@@ -1,5 +1,5 @@
 <template>
-	<NuxtLink to="/" class="flex min-w-0 flex-1 items-center gap-3">
+	<NuxtLink :to="to" class="flex min-w-0 flex-1 items-center gap-3">
 		<NuxtImg
 			src="/android-chrome-192x192.png"
 			alt="ZeepCentraal"
@@ -22,7 +22,11 @@
 </template>
 
 <script setup lang="ts">
-const { large } = defineProps<{
-	large?: boolean
-}>()
+const { large, to } = withDefaults(
+	defineProps<{
+		large?: boolean
+		to?: string
+	}>(),
+	{ to: '/' },
+)
 </script>
